@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>English Memory - English Vocabulary Flashcards</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Daily English practice</p>
+        <h1>英文單詞卡</h1>
+      </div>
+      <button id="shuffleButton" class="icon-button" type="button" title="隨機排序">↻</button>
+    </header>
+
+    <section class="controls" aria-label="單詞篩選">
+      <label class="search">
+        <span>搜尋</span>
+        <input id="searchInput" type="search" placeholder="輸入英文或中文">
+      </label>
+      <select id="filterSelect" aria-label="篩選卡片">
+        <option value="all">全部單詞</option>
+        <option value="remembered">已記得</option>
+        <option value="difficult">需要複習</option>
+        <option value="new">未學習</option>
+      </select>
+    </section>
+
+    <div class="progress-track" aria-hidden="true">
+      <div id="progressBar" class="progress-bar"></div>
+    </div>
+    <p id="progressText" class="progress-text"></p>
+
+    <section id="card" class="flashcard" tabindex="0" aria-label="點按翻轉卡片">
+      <div class="card-face card-front">
+        <p id="wordLevel" class="word-level"></p>
+        <h2 id="word"></h2>
+        <button id="speakButton" class="speak-button" type="button" title="朗讀">🔊</button>
+      </div>
+      <div class="card-face card-back">
+        <p id="phonetic" class="phonetic"></p>
+        <p id="translation" class="translation"></p>
+        <p id="partOfSpeech" class="part-of-speech"></p>
+      </div>
+    </section>
+
+    <div class="rating">
+      <button id="difficultButton" class="rating-button difficult" type="button">
+        <span>再複習</span>
+        <kbd>1</kbd>
+      </button>
+      <button id="rememberButton" class="rating-button remember" type="button">
+        <span>記得了</span>
+        <kbd>2</kbd>
+      </button>
+    </div>
+
+    <nav class="navigation" aria-label="卡片導覽">
+      <button id="prevButton" type="button">← 上一個</button>
+      <button id="flipButton" type="button">翻轉卡片 <kbd>Space</kbd></button>
+      <button id="nextButton" type="button">下一個 →</button>
+    </nav>
+
+    <footer>
+      <span id="countText"></span>
+      <span id="todayText"></span>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
